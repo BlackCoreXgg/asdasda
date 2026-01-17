@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VaporcitoUy | Catálogo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:linear-gradient(180deg,#f3eefe,#eaf6ff);color:#222}
+
+/* ENVÍOS */
+.free-shipping{
+  background:linear-gradient(135deg,#25D366,#00c853);
+  color:#fff;
+  text-align:center;
+  font-weight:800;
+  padding:10px;
+  font-size:.9rem;
+}
+
+/* HEADER */
+header{
+background:rgba(255,255,255,.85);
+backdrop-filter:blur(12px);
+padding:12px 16px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{
+width:52px;height:52px;border-radius:50%;
+box-shadow:0 6px 16px rgba(0,0,0,.25)
+}
+.brand h1{font-size:1.6rem;font-weight:800}
+.top-links{display:flex;gap:20px;font-weight:700}
+
+/* BANNER */
+.top-banner img{
+width:100%;
+max-height:140px;
+object-fit:cover;
+border-radius:0 0 30px 30px
+}
+
+/* LAYOUT */
+.main{display:flex;max-width:1300px;margin:auto}
+.sidebar{
+width:240px;padding:28px;
+display:flex;flex-direction:column;gap:22px
+}
+.sidebar select,.sidebar a{
+height:46px;border:none;border-radius:999px;
+background:#fff;
+box-shadow:0 8px 18px rgba(0,0,0,.12);
+font-weight:700;text-align:center;
+text-decoration:none;color:#111
+}
+.container{flex:1;padding:36px}
+
+/* PRODUCTS */
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:44px
+}
+.product{
+padding:24px;
+border-radius:36px;
+background:
+radial-gradient(circle at top left,rgba(255,180,215,.7),transparent 60%),
+radial-gradient(circle at bottom right,rgba(170,215,255,.7),transparent 60%);
+box-shadow:0 24px 38px rgba(0,0,0,.15);
+text-decoration:none;color:#111;
+transition:.2s;
+}
+.product:hover{transform:translateY(-4px)}
+.product img{width:100%;height:160px;object-fit:contain}
+.product h3{font-size:.9rem;margin:8px 0}
+.old-price{font-size:.75rem;color:#888;text-decoration:line-through}
+.new-price{font-size:1rem;font-weight:900;color:#e60023}
+
+@media(max-width:768px){
+.products{grid-template-columns:repeat(3,1fr);gap:14px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="free-shipping">🚚 Envíos GRATIS en compras mayores a $3.000</div>
+
+<div class="top-banner">
+<img src="https://blackcorexgg.github.io/banner/baner.png">
+</div>
+
+<header>
+<div class="brand">
+<img src="https://raw.githubusercontent.com/BlackCoreXgg/logovapo/refs/heads/main/vaporcito.jpeg">
+<h1>VaporcitoUy</h1>
+</div>
+<div class="top-links">
+<a onclick="openTerms()">Términos</a>
+<a onclick="alert('VaporcitoUy · Uruguay')">Nosotros</a>
+</div>
+</header>
+
+<div class="main">
+
+<div class="sidebar">
+<select onchange="filterProducts(this.value)">
+<option value="all">Todas</option>
+<option value="elfbar">Elfbar</option>
+<option value="ignite">Ignite</option>
+<option value="legendzero">Legend Zero</option>
+<option value="legacy30k">Bali Legacy</option>
+<option value="lostmary15k">Lost Mary</option>
+</select>
+<a href="https://wa.me/59892359460">WhatsApp</a>
+<a href="https://instagram.com/vaporcitouy">Instagram</a>
+</div>
+
+<div class="container">
+<!-- 🔥 PRODUCTOS DINÁMICOS -->
+<div class="products" id="products"></div>
+</div>
+
+</div>
+
+<!-- MODAL TÉRMINOS -->
+<div id="termsModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999">
+<div style="background:#fff;max-width:800px;margin:60px auto;padding:40px;border-radius:30px">
+<div style="cursor:pointer;font-size:24px" onclick="closeTerms()">✕</div>
+<h2>Términos y Condiciones – Vaporcito UY</h2>
+<p>Venta exclusiva a mayores de 18 años.</p>
+<p>Productos sujetos a disponibilidad.</p>
+<p>Precios en pesos uruguayos.</p>
+</div>
+</div>
+
+<script>
+const termsModal=document.getElementById("termsModal");
+function openTerms(){termsModal.style.display="block"}
+function closeTerms(){termsModal.style.display="none"}
+function filterProducts(b){
+document.querySelectorAll('.product').forEach(p=>{
+p.style.display=(b==='all'||p.dataset.brand===b)?'block':'none';
+});
+}
+</script>
+
+<!-- 🔌 SCRIPT DE GOOGLE SHEETS -->
+<script src="script.js"></script>
+
+</body>
+</html>
+
